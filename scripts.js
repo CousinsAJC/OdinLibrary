@@ -1,4 +1,14 @@
 const myLibrary = [];
+let length = myLibrary.length
+
+const divId = document.getElementById("idColumn");
+const divTitle = document.getElementById("titleColumn");
+const divAuthor = document.getElementById("authorColumn");  
+const divPages = document.getElementById("pagesColumn");
+const divRead = document.getElementById("readColumn");
+const newBookButton = document.getElementById('newBook');
+const newBookDiv = document.getElementById('newBookDiv')
+
 
 function Book(id, title, author, pageCount, read){
     if (!new.target){
@@ -14,13 +24,98 @@ function Book(id, title, author, pageCount, read){
 function addBookToLibrary(title, author, pageCount, read) {
     let id = crypto.randomUUID();
     myLibrary.push(new Book(id, title, author, pageCount, read));
+    length = myLibrary.length
+    console.log(myLibrary[length - 1])
+    displayBook();
+}
+
+function addElement(index){
+    let newDiv = document.createElement("div");
+    newDiv.className = 'bookId';
+    newDiv.textContent = `${index['id']}`;
+    newDiv.classList.add("cell");
+    divId.append(newDiv);
+
+
+    newDiv = document.createElement("div");
+    newDiv.className = "bookTitle";
+    newDiv.textContent = `${index['title']}`;
+    newDiv.classList.add("cell");
+    divTitle.append(newDiv);
+    
+    newDiv = document.createElement("div");
+    newDiv.className = "bookAuthor";
+    newDiv.textContent = `${index['author']}`;
+    newDiv.classList.add("cell");
+    divAuthor.append(newDiv);
+
+    newDiv = document.createElement("div");
+    newDiv.className = "bookPages";
+    newDiv.textContent = `${index['pages']}`;
+    newDiv.classList.add("cell");
+    divPages.append(newDiv);
+
+    newDiv = document.createElement("div");
+    newDiv.className = "bookRead";
+    newDiv.classList.add("cell");
+    if (index.read == true){
+        newDiv.textContent = `Have read`;
+    } else {
+        newDiv.textContent = `Haven't read`;
+    }
+    
+    divRead.append(newDiv);
 }
 
 
-function displayBooks() {
 
+function displayBook() {
+    addElement(myLibrary[length-1])
 }
 
-addBookToLibrary('WayOfKings', 'BrandonSanderson', 1500, true);
 
-console.log(myLibrary[0]['title'], myLibrary[0]['author'])
+    
+function showForm(){
+    let formInput = document.createElement("form");
+    formInput.classList.add("inputForm");
+    const titleInput = document.createElement("input")
+    const titleLabel = document.createElement("label");
+    titleLabel.textContent = "Title";
+    const authorInput = document.createElement("input");
+    const authorLabel = document.createElement("label");
+    authorLabel.textContent = "Author";
+    const pagesInput = document.createElement("input");
+    const pagesLabel = document.createElement("label");
+    pagesLabel.textContent = "Pages";
+    const readInput = document.createElement("input");
+    readInput.type = "checkbox";
+    const readLabel = document.createElement("label");
+    readLabel.textContent = "Has Read?";
+    const submitButton = document.createElement("button");
+    submitButton.textContent = "Submit";
+    submitButton.type = "button";
+
+    
+
+    formInput.append(titleLabel, titleInput, authorLabel, authorInput, pagesLabel, pagesInput, readLabel, readInput, submitButton);
+    newBookDiv.append(formInput);
+
+    titleInput.focus();
+
+    submitButton.addEventListener('click', function(e) {
+        
+        addBookToLibrary(titleInput.value, authorInput.value, pagesInput.value, readInput.checked);
+        removeElement(formInput);
+    });
+}
+
+function removeElement(thisElement){
+    if (thisElement) {
+        thisElement.remove();
+        newBookButton.focus();
+    }
+}
+
+newBookButton.addEventListener('click', showForm);
+
+newBookButton.focus();

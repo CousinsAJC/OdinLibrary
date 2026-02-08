@@ -1,0 +1,20 @@
+body{
+    background-color: rgb(150, 80, 200, .3);
+}
+
+.book-list{
+    display:grid;
+    
+    grid-template-columns: repeat(5, 1fr);
+    grid-template-rows:repeat(auto, 1fr);
+}
+
+.cell{
+    border:2px solid darkslateblue;
+    padding:5px;
+    margin:0px;
+}
+
+.inputForm{
+    background-color: antiquewhite;
+}
