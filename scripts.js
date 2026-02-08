@@ -34,6 +34,7 @@ function addBookToLibrary(title, author, pageCount, read) {
 function addElement(index){
     let newRow = document.createElement("div");
     newRow.className = "bookRow";
+    newRow.id = `${index['id']}`;
 
 
     let newDiv = document.createElement("div");
@@ -82,8 +83,18 @@ function addElement(index){
     const removeButton = document.createElement("button");
     removeButton.textContent = "Remove";
     removeButton.className = "removeButton";
-        removeButton.addEventListener('click', function(){
-        mainDiv.removeChild(newRow)
+    removeButton.addEventListener('click', function(e){
+        let thisId = newRow.id;
+        length=myLibrary.length;
+        for (i=0;i<length;i++){
+            if (myLibrary[i]['id'] == thisId){
+                myLibrary.splice(i, 1);
+                break;
+            }
+        }
+        mainDiv.removeChild(newRow);
+        length = myLibrary.length;
+        console.log(length);
     });
     newDiv.append(removeButton);
     newRow.append(newDiv);
