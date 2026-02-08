@@ -1,18 +1,20 @@
 const myLibrary = [];
 let length = myLibrary.length
 
+const mainDiv = document.getElementById("bookList")
 const divId = document.getElementById("idColumn");
 const divTitle = document.getElementById("titleColumn");
 const divAuthor = document.getElementById("authorColumn");  
 const divPages = document.getElementById("pagesColumn");
 const divRead = document.getElementById("readColumn");
+const divRemove = document.getElementById("removeColumn");
 const newBookButton = document.getElementById('newBook');
-const newBookDiv = document.getElementById('newBookDiv')
+const newBookDiv = document.getElementById('newBookDiv');
 
 
 function Book(id, title, author, pageCount, read){
     if (!new.target){
-        throw Error("You must use the 'new' operator to call the constructor.")
+        throw Error("You must use the 'new' operator to call the constructor.");
     }
     this.id = id;
     this.title = title;
@@ -24,47 +26,68 @@ function Book(id, title, author, pageCount, read){
 function addBookToLibrary(title, author, pageCount, read) {
     let id = crypto.randomUUID();
     myLibrary.push(new Book(id, title, author, pageCount, read));
-    length = myLibrary.length
+    length = myLibrary.length;
     console.log(myLibrary[length - 1])
     displayBook();
 }
 
 function addElement(index){
+    let newRow = document.createElement("div");
+    newRow.className = "bookRow";
+
+
     let newDiv = document.createElement("div");
     newDiv.className = 'bookId';
     newDiv.textContent = `${index['id']}`;
     newDiv.classList.add("cell");
-    divId.append(newDiv);
+    newDiv.dataset = `data-id = "${index['id']}`;
+    newRow.append(newDiv);
 
 
     newDiv = document.createElement("div");
     newDiv.className = "bookTitle";
     newDiv.textContent = `${index['title']}`;
     newDiv.classList.add("cell");
-    divTitle.append(newDiv);
+    newDiv.dataset = `data-id = "${index['id']}`;
+    newRow.append(newDiv);
     
     newDiv = document.createElement("div");
     newDiv.className = "bookAuthor";
     newDiv.textContent = `${index['author']}`;
     newDiv.classList.add("cell");
-    divAuthor.append(newDiv);
+    newDiv.dataset = `data-id = "${index['id']}`;
+    newRow.append(newDiv);
 
     newDiv = document.createElement("div");
     newDiv.className = "bookPages";
     newDiv.textContent = `${index['pages']}`;
     newDiv.classList.add("cell");
-    divPages.append(newDiv);
+    newDiv.dataset = `data-id = "${index['id']}`
+    newRow.append(newDiv);
 
     newDiv = document.createElement("div");
     newDiv.className = "bookRead";
     newDiv.classList.add("cell");
+    newDiv.dataset = `data-id = "${index['id']}`;
     if (index.read == true){
         newDiv.textContent = `Have read`;
     } else {
         newDiv.textContent = `Haven't read`;
     }
-    
-    divRead.append(newDiv);
+    newRow.append(newDiv);
+
+    newDiv = document.createElement("div");
+    newDiv.className = "bookRemove cell"
+    newDiv.dataset = `data-id = "${index['id']}`;
+    const removeButton = document.createElement("button");
+    removeButton.textContent = "Remove";
+    removeButton.className = "removeButton";
+        removeButton.addEventListener('click', function(){
+        mainDiv.removeChild(newRow)
+    });
+    newDiv.append(removeButton);
+    newRow.append(newDiv);
+    mainDiv.append(newRow);
 }
 
 

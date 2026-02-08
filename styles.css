@@ -2,17 +2,23 @@ body{
     background-color: rgb(150, 80, 200, .3);
 }
 
-.book-list{
+#bookList{
     display:grid;
-    
-    grid-template-columns: repeat(5, 1fr);
+    grid-template-rows:repeat(auto, 1fr);
+}
+
+.bookRow{
+    display:grid;
+    grid-template-columns: repeat(6, 1fr);
     grid-template-rows:repeat(auto, 1fr);
 }
 
 .cell{
     border:2px solid darkslateblue;
-    padding:5px;
+    padding:7px;
     margin:0px;
+    height:20px;
+    align-items: center;
 }
 
 .inputForm{
