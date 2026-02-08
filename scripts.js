@@ -23,6 +23,10 @@ function Book(id, title, author, pageCount, read){
     this.read = read;
 }
 
+Book.prototype.toggleRead = function() {
+
+}
+
 function addBookToLibrary(title, author, pageCount, read) {
     let id = crypto.randomUUID();
     myLibrary.push(new Book(id, title, author, pageCount, read));
@@ -75,6 +79,27 @@ function addElement(index){
     } else {
         newDiv.textContent = `Haven't read`;
     }
+    const editButton = document.createElement("button");
+    editButton.textContent = "Toggle Read Status";
+    editButton.addEventListener('click', (e) =>{
+        let thisId = newRow.id;
+        length = myLibrary.length;
+        let readElement = newRow.querySelector('.bookRead');
+        for (i=0;i<length;i++){
+            if (myLibrary[i]['id'] == thisId){
+                if(myLibrary[i]['read'] == true){
+                    myLibrary[i]['read'] = false;
+                    readElement.textContent = `Haven't read`;
+                    readElement.append(editButton);
+                } else{
+                    myLibrary[i]['read'] = true;
+                    readElement.textContent = 'Have read';
+                    readElement.append(editButton);
+                }
+            }
+        }
+    })
+    newDiv.append(editButton);
     newRow.append(newDiv);
 
     newDiv = document.createElement("div");

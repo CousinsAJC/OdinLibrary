@@ -24,3 +24,8 @@ body{
 .inputForm{
     background-color: antiquewhite;
 }
+
+.bookRead{
+    display:flex;
+    justify-content: space-between;
+}
