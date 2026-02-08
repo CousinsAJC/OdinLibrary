@@ -23,10 +23,6 @@ function Book(id, title, author, pageCount, read){
     this.read = read;
 }
 
-Book.prototype.toggleRead = function() {
-
-}
-
 function addBookToLibrary(title, author, pageCount, read) {
     let id = crypto.randomUUID();
     myLibrary.push(new Book(id, title, author, pageCount, read));
