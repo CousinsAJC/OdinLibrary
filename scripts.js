@@ -12,23 +12,29 @@ const newBookButton = document.getElementById('newBook');
 const newBookDiv = document.getElementById('newBookDiv');
 
 
-function Book(id, title, author, pageCount, read){
-    if (!new.target){
-        throw Error("You must use the 'new' operator to call the constructor.");
+class Book{
+    constructor(id, title, author, pageCount, read){
+        this.id = id;
+        this.title = title;
+        this.author = author;
+        this.pages = pageCount;
+        this.read = read;
+        length = myLibrary.length;
+        this.displayBook();
     }
-    this.id = id;
-    this.title = title;
-    this.author = author;
-    this.pages = pageCount;
-    this.read = read;
+
+
+
+    displayBook(){
+        addElement(this);
+    }
+    
 }
 
-function addBookToLibrary(title, author, pageCount, read) {
-    let id = crypto.randomUUID();
+function addBookToLibrary(title, author, pageCount, read){
+    this.id = crypto.randomUUID();
     myLibrary.push(new Book(id, title, author, pageCount, read));
-    length = myLibrary.length;
-    console.log(myLibrary[length - 1])
-    displayBook();
+
 }
 
 function addElement(index){
@@ -124,9 +130,7 @@ function addElement(index){
 
 
 
-function displayBook() {
-    addElement(myLibrary[length-1])
-}
+
 
 
     
